@@ -1,0 +1,295 @@
+/* Section: barrier */
+
+.barrier .pin {
+  background:radial-gradient(60% 60% at 50% 55%,#e9f4ee,var(--iv) 70%);
+  display:grid;
+  place-items:center;
+}
+.b-reveal {
+  position:relative;
+  z-index:1;
+  text-align:center;
+  padding:0 20px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+.b-reveal>* {
+  opacity:0;
+  transform:translateY(75vh) scale(.7);
+  transition:transform 1.3s cubic-bezier(.16,.9,.2,1),opacity .6s;
+}
+.barrier.broken .b-reveal>* {
+  opacity:1;
+  transform:none;
+}
+.barrier.broken .b-reveal>*:nth-child(1) {
+  transition-delay:.55s;
+}
+.barrier.broken .b-reveal>*:nth-child(2) {
+  transition-delay:.7s;
+}
+.barrier.broken .b-reveal>*:nth-child(3) {
+  transition-delay:.85s;
+}
+.barrier.broken .b-reveal>*:nth-child(4) {
+  transition-delay:1s;
+}
+.barrier.broken .b-reveal>*:nth-child(5) {
+  transition-delay:1.15s;
+}
+.barrier.instant .b-reveal>* {
+  transition:none!important;
+}
+.b-glow {
+  position:absolute;
+  left:50%;
+  top:50%;
+  width:80vmin;
+  height:80vmin;
+  margin:-40vmin 0 0 -40vmin;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(23,160,111,.4),transparent 65%);
+  opacity:0;
+  transform:scale(.3);
+  transition:opacity 1.2s .4s,transform 1.8s .4s cubic-bezier(.2,.8,.2,1);
+  z-index:-1;
+}
+.barrier.broken .b-glow {
+  opacity:1;
+  transform:scale(1.2);
+}
+.b-reveal .cur-badge {
+  animation:none;
+  width:110px;
+  height:110px;
+  border-radius:30px;
+  background:#fff;
+  box-shadow:0 40px 70px -26px rgba(11,61,46,.55),0 0 0 1px var(--gold);
+}
+.b-reveal .cur-badge img {
+  width:76px;
+}
+.b-word {
+  font:600 clamp(64px,13vw,180px)/.95 'Cormorant Garamond',serif;
+  color:var(--dg);
+  margin:20px 0 0;
+}
+.b-sub {
+  margin:14px 0 18px;
+  font:italic 500 clamp(20px,2.6vw,30px) 'Cormorant Garamond',serif;
+  color:var(--gold2);
+}
+.b-feats {
+  display:flex;
+  gap:8px 12px;
+  flex-wrap:wrap;
+  justify-content:center;
+  margin:0 0 24px;
+  max-width:640px;
+}
+.b-feats span {
+  border:1px solid var(--gold);
+  border-radius:99px;
+  padding:6px 16px;
+  font-weight:600;
+  font-size:14px;
+  color:var(--dg);
+  background:#fff;
+}
+.b-wall {
+  position:absolute;
+  inset:0;
+  z-index:3;
+  perspective:1100px;
+  background:#0a3a2b;
+}
+.b-wall:after {
+  content:"";
+  position:absolute;
+  inset:16px;
+  border:1px solid rgba(196,160,82,.32);
+  pointer-events:none;
+  z-index:1;
+}
+.shard {
+  position:absolute;
+  will-change:transform,opacity;
+}
+.b-cracks {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  transition:opacity .25s;
+}
+.b-cracks line {
+  stroke:rgba(191,230,211,.3);
+  stroke-width:1;
+  vector-effect:non-scaling-stroke;
+}
+.b-wall.go .b-cracks, .b-wall.go .b-copy {
+  opacity:0;
+}
+.b-wall.go .b-copy {
+  transform:scale(1.15) translateZ(80px);
+  transition:opacity .3s,transform .5s;
+}
+.b-wall.shake {
+  animation:shake .32s linear;
+}
+@keyframes shake {
+  20%{transform:translate(-8px,4px) rotate(-.3deg)}40%{transform:translate(7px,-5px) rotate(.3deg)}60%{transform:translate(-5px,-3px)}80%{transform:translate(4px,4px)}
+}
+.b-copy {
+  position:absolute;
+  inset:0;
+  z-index:2;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:0 22px;
+  color:var(--iv);
+}
+.b-copy .ey {
+  color:var(--gold);
+  justify-content:center;
+}
+.b-copy .ey:before {
+  background:var(--gold);
+}
+.b-copy h2 {
+  color:var(--iv);
+  font-size:clamp(34px,5.2vw,74px);
+  max-width:880px;
+  line-height:1.02;
+  font-weight:600;
+}
+.b-copy p {
+  color:rgba(251,248,241,.78);
+  max-width:520px;
+  margin:16px 0 30px;
+  font-size:17px;
+}
+.btn-break {
+  position:relative;
+  border:1.5px solid var(--gold);
+  background:rgba(251,248,241,.08);
+  color:var(--iv);
+  font:600 17px 'Instrument Sans',sans-serif;
+  padding:18px 34px;
+  border-radius:999px;
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  gap:12px;
+  transition:transform .3s,background .3s;
+  animation:pulseb 2.2s infinite;
+}
+.btn-break:hover, .btn-break:focus-visible {
+  background:var(--gold);
+  color:var(--dg);
+  transform:scale(1.06) rotate(-1deg);
+}
+.btn-break.nudge {
+  animation:nudge .6s;
+}
+.btn-break svg {
+  width:22px;
+  height:22px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.6;
+}
+.b-hint {
+  margin-top:18px;
+  font-size:12px;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:rgba(191,230,211,.75);
+}
+@keyframes pulseb {
+  0%{box-shadow:0 0 0 0 rgba(196,160,82,.55)}70%,100%{box-shadow:0 0 0 22px rgba(196,160,82,0)}
+}
+@keyframes nudge {
+  20%,60%{transform:translateX(-10px) scale(1.08)}40%,80%{transform:translateX(10px) scale(1.08)}
+}
+.b-flash {
+  position:absolute;
+  z-index:4;
+  width:20px;
+  height:20px;
+  margin:-10px;
+  border-radius:50%;
+  background:radial-gradient(#fff,rgba(191,230,211,.8) 40%,transparent 70%);
+  opacity:0;
+  pointer-events:none;
+}
+.b-wall.gone {
+  display:none;
+}
+.b-wall.go {
+  background:transparent;
+}
+.b-wall.go:after {
+  opacity:0;
+}
+.b-next {
+  margin-top:22px;
+  font-size:12px;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:var(--g);
+  font-weight:600;
+}
+.b-rays {
+  position:absolute;
+  left:50%;
+  top:50%;
+  width:150vmax;
+  height:150vmax;
+  margin:-75vmax 0 0 -75vmax;
+  background:repeating-conic-gradient(from 0deg,rgba(196,160,82,0) 0 8deg,rgba(196,160,82,.2) 8deg 12deg);
+  -webkit-mask-image:radial-gradient(circle,#000,transparent 36%);
+  mask-image:radial-gradient(circle,#000,transparent 36%);
+  opacity:0;
+  transition:opacity 1.6s 1s;
+  animation:spin 46s linear infinite;
+  z-index:0;
+  pointer-events:none;
+}
+.barrier.broken .b-rays {
+  opacity:1;
+}
+.b-wall {
+  background:radial-gradient(70% 70% at 50% 50%,#10573f 0%,#0a3a2b 62%,#06261c 100%);
+}
+.b-wall.faceted {
+  background:transparent;
+}
+.b-cracks {
+  opacity:0;
+}
+.b-wall.shake .b-cracks {
+  opacity:1;
+}
+.b-rays {
+  animation:none;
+  display:none;
+}
+.barrier.broken .b-rays {
+  display:block;
+  animation:spin 46s linear infinite;
+}
+.barrier:not(.broken) .b-reveal {
+  visibility:hidden;
+}
+.shard {
+  will-change:auto;
+}
+.b-wall.shake .shard, .b-wall.go .shard {
+  will-change:transform,opacity;
+}

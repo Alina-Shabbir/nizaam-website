@@ -1,0 +1,13 @@
+/* Layout: scrollbar */
+
+#sbar {
+  position:fixed;
+  left:0;
+  top:0;
+  height:3px;
+  width:100%;
+  z-index:80;
+  transform-origin:0 50%;
+  transform:scaleX(0);
+  background:linear-gradient(90deg,var(--g3),var(--gold));
+}

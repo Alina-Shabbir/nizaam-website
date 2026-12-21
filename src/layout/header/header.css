@@ -1,0 +1,53 @@
+/* Layout: header */
+
+.nl {
+  display:flex;
+  gap:26px;
+}
+.nl a {
+  color:var(--mute);
+  text-decoration:none;
+  font-weight:500;
+  font-size:15px;
+}
+.nl a:hover {
+  color:var(--g);
+}
+@media(max-width:720px) {
+  .nl {
+    display:none;
+  }
+}
+header.site {
+  position:sticky;
+  top:0;
+  z-index:40;
+  background:rgba(251,248,241,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--ln);
+}
+header.site nav {
+  padding:12px 0;
+}
+.nl a {
+  color:var(--tx2);
+}
+header.site .btn {
+  padding:10px 18px;
+  font-size:14px;
+}
+@media(max-width:860px) {
+  .nl {
+    display:none;
+  }
+}
+header.site {
+  position:fixed;
+  left:0;
+  right:0;
+  top:0;
+  transition:background .4s,border-color .4s;
+}
+header.site .logo, header.site .nl a, header.site .btn {
+  transition:color .4s,background .4s;
+}

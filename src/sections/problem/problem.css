@@ -1,0 +1,192 @@
+/* Section: problem */
+
+.prob .pin {
+  background:radial-gradient(45% 55% at 72% 50%,rgba(217,83,79,.14),transparent 70%),var(--iv);
+}
+.prob-grid {
+  display:grid;
+  grid-template-columns:.95fr 1.05fr;
+  gap:30px;
+  align-items:center;
+  padding-top:var(--hdr);
+}
+.prob-copy h2 {
+  font-size:clamp(34px,4.4vw,60px);
+  max-width:600px;
+  transform:perspective(900px) translateY(calc((1 - var(--s1))*60px)) rotateX(calc((1 - var(--s1))*30deg));
+  opacity:var(--s1);
+  transform-origin:0 100%;
+}
+.prob-copy .ey, .prob-copy .sub {
+  opacity:var(--s1);
+}
+.pq {
+  list-style:none;
+  margin:24px 0 0;
+  padding:0;
+  display:grid;
+  gap:12px;
+  max-width:540px;
+  perspective:900px;
+}
+.pq li {
+  background:#fff;
+  border:1px solid var(--ln);
+  border-left:4px solid #d9534f;
+  border-radius:10px;
+  padding:13px 18px;
+  box-shadow:0 20px 40px -28px rgba(217,83,79,.55);
+  display:flex;
+  gap:14px;
+  align-items:center;
+}
+.pq li i {
+  flex:none;
+  width:34px;
+  height:34px;
+  border-radius:50%;
+  background:#fbe3e1;
+  color:#d9534f;
+  display:grid;
+  place-items:center;
+  font:700 20px 'Cormorant Garamond',serif;
+  font-style:normal;
+}
+.pq li b {
+  display:block;
+  color:var(--dg);
+  font-size:17px;
+  line-height:1.2;
+}
+.pq li span {
+  color:var(--tx2);
+  font-size:14px;
+}
+.pq li:nth-child(1) {
+  opacity:var(--s2);
+  transform:translate3d(calc((1 - var(--s2))*-90px),0,calc((1 - var(--s2))*-260px)) rotateY(calc((1 - var(--s2))*40deg));
+}
+.pq li:nth-child(2) {
+  opacity:var(--s3);
+  transform:translate3d(calc((1 - var(--s3))*-90px),0,calc((1 - var(--s3))*-260px)) rotateY(calc((1 - var(--s3))*40deg));
+}
+.pq li:nth-child(3) {
+  opacity:var(--s4);
+  transform:translate3d(calc((1 - var(--s4))*-90px),0,calc((1 - var(--s4))*-260px)) rotateY(calc((1 - var(--s4))*40deg));
+}
+.pq li:nth-child(4) {
+  opacity:var(--s5);
+  transform:translate3d(calc((1 - var(--s5))*-90px),0,calc((1 - var(--s5))*-260px)) rotateY(calc((1 - var(--s5))*40deg));
+}
+.prob-art {
+  width:min(100%,68vh,640px);
+  max-height:80vh;
+  transform:rotateY(calc(24deg - var(--p)*48deg + var(--mx)*4deg)) rotateX(calc(6deg + var(--p)*8deg)) scale(calc(.72 + var(--s1)*.28));
+  opacity:var(--s1);
+}
+.prob-art .echo {
+  filter:blur(22px) saturate(1.4);
+  opacity:.28;
+  transform:translateZ(-160px) scale(1.14);
+}
+.prob-art .artm {
+  transform:translateZ(30px);
+  animation:bobz 5s ease-in-out infinite;
+}
+.prob-art .disc {
+  position:absolute;
+  left:12%;
+  right:12%;
+  bottom:14%;
+  height:20%;
+  border-radius:50%;
+  background:radial-gradient(closest-side,rgba(217,83,79,.28),transparent);
+  transform:translateZ(-40px) rotateX(70deg) scale(calc(.8 + var(--p)*.5));
+}
+.qm {
+  position:absolute;
+  font:700 var(--sz) 'Cormorant Garamond',serif;
+  color:#d9534f;
+  opacity:.9;
+  translate:0 0;
+  transform:translate3d(calc(var(--p)*var(--dx)),calc(var(--p)*var(--dy)),var(--z)) rotate(calc(var(--r) + var(--p)*40deg));
+  text-shadow:0 22px 26px rgba(217,83,79,.35);
+  pointer-events:none;
+  animation:tf 5s ease-in-out infinite;
+}
+.qm1 {
+  --sz:92px;
+  --z:120px;
+  --dx:-20px;
+  --dy:-60px;
+  --r:-14deg;
+  left:10%;
+  top:2%;
+}
+.qm2 {
+  --sz:60px;
+  --z:280px;
+  --dx:60px;
+  --dy:-100px;
+  --r:12deg;
+  right:6%;
+  top:2%;
+  animation-delay:-1.5s;
+}
+.qm3 {
+  --sz:76px;
+  --z:150px;
+  --dx:50px;
+  --dy:60px;
+  --r:18deg;
+  right:0;
+  bottom:16%;
+  animation-delay:-3s;
+}
+.qm4 {
+  --sz:48px;
+  --z:320px;
+  --dx:-40px;
+  --dy:70px;
+  --r:-8deg;
+  left:8%;
+  bottom:22%;
+  animation-delay:-2s;
+}
+@media(max-width:900px) {
+  .prob-grid {
+    grid-template-columns:1fr;
+    gap:6px;
+    align-content:center;
+  }
+  .prob-art {
+    order:-1;
+    max-height:30vh;
+    max-width:330px;
+  }
+  .prob-copy h2 {
+    font-size:clamp(26px,7vw,36px);
+  }
+  .pq {
+    margin-top:10px;
+    gap:8px;
+  }
+  .pq li {
+    padding:9px 12px;
+  }
+  .pq li span {
+    display:none;
+  }
+  .pq li b {
+    font-size:15px;
+  }
+  .prob-copy .sub {
+    display:none;
+  }
+  .qm {
+    display:none;
+  }
+}
+.amb-warm .gl {
+  color:rgba(217,83,79,.15);
+}

@@ -1,0 +1,248 @@
+/* Section: pricing */
+
+.trust {
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px 22px;
+  justify-content:center;
+  color:var(--mute);
+  font-weight:500;
+  margin:6px 0 0;
+}
+.trust {
+  margin-top:36px;
+  padding-top:24px;
+  border-top:1px solid var(--line);
+}
+.tg {
+  display:inline-flex;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:99px;
+  padding:4px;
+  margin-bottom:26px;
+}
+.tg button {
+  border:0;
+  background:none;
+  padding:9px 22px;
+  border-radius:99px;
+  font:600 15px 'Instrument Sans',sans-serif;
+  color:var(--mute);
+  cursor:pointer;
+}
+.plans {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(270px,1fr));
+  gap:18px;
+  align-items:stretch;
+}
+.pc {
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:22px;
+  padding:26px;
+  display:flex;
+  flex-direction:column;
+  position:relative;
+}
+.pc.pop {
+  border:2px solid var(--amb);
+  box-shadow:0 24px 50px -28px rgba(232,163,23,.6);
+}
+.badge {
+  position:absolute;
+  top:-13px;
+  left:26px;
+  background:var(--amb);
+  color:#2a1d00;
+  font-weight:700;
+  font-size:12.5px;
+  padding:3px 14px;
+  border-radius:99px;
+}
+.pc h3 {
+  font-size:26px;
+}
+.pt {
+  margin:4px 0 16px;
+  color:var(--mute);
+  font-size:15px;
+}
+.price {
+  display:flex;
+  align-items:baseline;
+  gap:6px;
+}
+.price b {
+  font:800 42px 'Bricolage Grotesque',sans-serif;
+}
+.price .cur, .per {
+  color:var(--mute);
+  font-size:15px;
+}
+.us {
+  margin:6px 0 16px;
+  font-weight:600;
+  color:var(--g);
+}
+.pc ul {
+  list-style:none;
+  padding:0;
+  margin:0 0 24px;
+  display:grid;
+  gap:9px;
+  flex:1;
+}
+.pc li {
+  padding-left:26px;
+  position:relative;
+  font-size:15px;
+}
+.pc li:before {
+  content:"✓";
+  position:absolute;
+  left:0;
+  color:var(--g);
+  font-weight:700;
+}
+.pc .btn {
+  text-align:center;
+}
+.pc h3 {
+  font:700 24px 'Cormorant Garamond',serif;
+  color:var(--dg);
+  margin:16px 0 8px;
+}
+.tg {
+  display:inline-flex;
+  border:1px solid var(--gold);
+  border-radius:4px;
+  padding:3px;
+  margin-bottom:32px;
+}
+.tg button {
+  border:0;
+  background:none;
+  padding:9px 24px;
+  border-radius:2px;
+  font:600 14.5px 'Instrument Sans',sans-serif;
+  color:var(--tx2);
+  cursor:pointer;
+}
+.plans {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(270px,1fr));
+  gap:20px;
+  align-items:stretch;
+}
+.pc {
+  background:#fff;
+  border:1px solid var(--ln);
+  border-radius:10px;
+  padding:30px;
+  display:flex;
+  flex-direction:column;
+  position:relative;
+}
+.pc.pop {
+  border:1px solid var(--gold);
+  box-shadow:0 30px 60px -40px rgba(168,132,56,.7);
+}
+.badge {
+  position:absolute;
+  top:-12px;
+  left:30px;
+  background:var(--iv);
+  color:var(--gold2);
+  border:1px solid var(--gold);
+  font:600 11px 'Instrument Sans',sans-serif;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  padding:3px 14px;
+  border-radius:99px;
+}
+.pc h3 {
+  margin-top:0;
+  font-size:30px;
+}
+.pt {
+  margin:2px 0 18px;
+  color:var(--tx2);
+  font-size:15px;
+}
+.price {
+  display:flex;
+  align-items:baseline;
+  gap:6px;
+}
+.price b {
+  font:600 52px 'Cormorant Garamond',serif;
+  color:var(--dg);
+}
+.price .cur, .per {
+  color:var(--tx2);
+  font-size:15px;
+}
+.us {
+  margin:4px 0 18px;
+  font-weight:600;
+  color:var(--gold2);
+  font-size:14px;
+}
+.pc ul {
+  list-style:none;
+  padding:0;
+  margin:0 0 26px;
+  display:grid;
+  gap:10px;
+  flex:1;
+  border-top:1px solid var(--ln);
+  padding-top:18px;
+}
+.pc li {
+  padding-left:24px;
+  position:relative;
+  font-size:15px;
+}
+.pc li:before {
+  content:"✓";
+  position:absolute;
+  left:0;
+  color:var(--dg);
+  font-weight:700;
+}
+.pc .btn {
+  text-align:center;
+}
+.trust {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px 0;
+  justify-content:center;
+  color:var(--tx2);
+  margin-top:40px;
+  padding-top:26px;
+  border-top:1px solid var(--ln);
+}
+.trust span {
+  padding:0 22px;
+}
+.trust span+span {
+  border-left:1px solid var(--gold);
+}
+#pricing {
+  background:linear-gradient(180deg,var(--iv),#f4efe0);
+}
+.lnote {
+  margin:-14px 0 28px;
+  color:var(--tx2);
+  font-size:14.5px;
+}
+.plans {
+  perspective:1400px;
+}
+#pricing {
+  position:relative;
+  overflow:clip;
+}

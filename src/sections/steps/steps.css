@@ -1,0 +1,73 @@
+/* Section: steps */
+
+.stp h3 {
+  font:700 24px 'Cormorant Garamond',serif;
+  color:var(--dg);
+  margin:16px 0 8px;
+}
+.steps {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:18px;
+}
+.stp {
+  background:var(--iv);
+  border:1px solid var(--ln);
+  border-radius:10px;
+  padding:28px;
+}
+.stp i {
+  font:600 46px 'Cormorant Garamond',serif;
+  font-style:normal;
+  color:var(--gold);
+  line-height:1;
+  display:block;
+}
+.stp p {
+  color:var(--tx2);
+  margin:6px 0 0;
+}
+.steps {
+  perspective:1200px;
+}
+.il .spin2 {
+  transform-box:fill-box;
+  transform-origin:center;
+  animation:spin 18s linear infinite;
+}
+.il .spin2 {
+  animation-duration:7s;
+}
+.il .typing circle {
+  animation:blink 1.2s ease-in-out infinite;
+}
+.il .typing circle:nth-child(2) {
+  animation-delay:.2s;
+}
+.il .typing circle:nth-child(3) {
+  animation-delay:.4s;
+}
+.stp .ill {
+  margin:-6px -6px 12px;
+}
+.stp .ill .il {
+  max-height:128px;
+}
+#ch-steps {
+  position:relative;
+  overflow:clip;
+}
+.amb-path {
+  display:flex;
+  align-items:center;
+}
+.amb-path svg {
+  width:100%;
+  height:70%;
+  opacity:.9;
+}
+@media(max-width:900px) {
+  .stp .ill .il {
+    max-height:104px;
+  }
+}
